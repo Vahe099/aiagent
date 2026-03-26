@@ -13,7 +13,7 @@ def cli(ctx: click.Context) -> None:
     ctx.ensure_object(dict)
 
 
-@cli.command()
+@cli.command(name="single_run")
 @click.argument("prompt")
 @click.pass_context
 def single_run(ctx: click.Context, prompt: str) -> None:
@@ -31,7 +31,7 @@ def single_run(ctx: click.Context, prompt: str) -> None:
         sys.exit(1)
 
 
-@cli.command()
+@cli.command(name="batch_run")
 @click.option("--prompts-file", default=None, type=click.Path(exists=True), help="JSON file with array of prompts")
 @click.option("--output", default=None, type=click.Path(), help="Write JSON results to this file")
 @click.pass_context
