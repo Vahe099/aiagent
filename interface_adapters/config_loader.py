@@ -63,3 +63,15 @@ class EnvLLMConfig:
             "api_key": api_key,
             "model": os.getenv("ANTHROPIC_MODEL", "claude-opus-4-5"),
         }
+
+    def get_telegram_token(self) -> str:
+        token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+        if not token:
+            raise EnvironmentError("TELEGRAM_BOT_TOKEN is not set in .env")
+        return token
+
+    def get_database_url(self) -> str:
+        url = os.getenv("DATABASE_URL", "").strip()
+        if not url:
+            raise EnvironmentError("DATABASE_URL is not set in .env")
+        return url
