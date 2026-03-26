@@ -5,7 +5,7 @@ from typing import List
 from dotenv import load_dotenv
 
 from entities.agent_config import AgentConfig
-from use_cases.ports import ConfigLoader, PromptsLoader
+from use_cases.ports import ConfigLoader, ImagesLoader
 
 
 class JsonConfigLoader(ConfigLoader):
@@ -20,19 +20,19 @@ class JsonConfigLoader(ConfigLoader):
             system_prompt=data["system_prompt"],
             max_tokens=data.get("max_tokens", 1024),
             temperature=data.get("temperature", 0.7),
-            prompts=data.get("prompts", []),
+            images=data.get("images", []),
         )
 
 
-class FilePromptsLoader(PromptsLoader):
+class FileImagesLoader(ImagesLoader):
     def __init__(self, path: str) -> None:
         self._path = path
 
-    def load_prompts(self) -> List[str]:
+    def load_images(self) -> List[str]:
         with open(self._path, "r", encoding="utf-8") as f:
             data = json.load(f)
         if not isinstance(data, list):
-            raise ValueError(f"Prompts file must contain a JSON array, got {type(data).__name__}")
+            raise ValueError(f"Images file must contain a JSON array, got {type(data).__name__}")
         return [str(item) for item in data]
 
 

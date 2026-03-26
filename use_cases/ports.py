@@ -27,7 +27,7 @@ class ConfigLoader(ABC):
         ...
 
 
-class PromptsLoader(ABC):
+class ImagesLoader(ABC):
     @abstractmethod
-    def load_prompts(self) -> List[str]:
+    def load_images(self) -> List[str]:
         ...

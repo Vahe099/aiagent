@@ -10,5 +10,5 @@ class BatchRunUseCase:
     def __init__(self, llm_gateway: LLMGateway) -> None:
         self._single_run = SingleRunUseCase(llm_gateway)
 
-    def execute(self, prompts: List[str], config: AgentConfig) -> List[RunResult]:
-        return [self._single_run.execute(prompt, config) for prompt in prompts]
+    def execute(self, image_paths: List[str], config: AgentConfig) -> List[RunResult]:
+        return [self._single_run.execute(image_path, config) for image_path in image_paths]

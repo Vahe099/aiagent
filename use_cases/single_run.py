@@ -8,15 +8,15 @@ class SingleRunUseCase:
     def __init__(self, llm_gateway: LLMGateway) -> None:
         self._gateway = llm_gateway
 
-    def execute(self, user_prompt: str, config: AgentConfig) -> RunResult:
+    def execute(self, image_path: str, config: AgentConfig) -> RunResult:
         try:
             messages = [
                 Message(role=MessageRole.SYSTEM, content=config.system_prompt),
-                Message(role=MessageRole.USER, content=user_prompt),
+                Message(role=MessageRole.USER, content="Analyze this image.", image_path=image_path),
             ]
             response = self._gateway.complete(messages, config)
             return RunResult(
-                prompt=user_prompt,
+                image_path=image_path,
                 response=response,
                 provider=self._gateway.provider_name,
                 model=self._gateway.model_name,
@@ -24,7 +24,7 @@ class SingleRunUseCase:
             )
         except Exception as exc:
             return RunResult(
-                prompt=user_prompt,
+                image_path=image_path,
                 response="",
                 provider=self._gateway.provider_name,
                 model=self._gateway.model_name,

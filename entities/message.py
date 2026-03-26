@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from enum import Enum
+from typing import Optional
 
 
 class MessageRole(str, Enum):
@@ -12,3 +13,4 @@ class MessageRole(str, Enum):
 class Message:
     role: MessageRole
     content: str
+    image_path: Optional[str] = None

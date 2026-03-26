@@ -4,7 +4,7 @@ from typing import Optional
 
 @dataclass(frozen=True)
 class RunResult:
-    prompt: str
+    image_path: str
     response: str
     provider: str
     model: str

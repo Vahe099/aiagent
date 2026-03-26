@@ -8,4 +8,4 @@ class AgentConfig:
     system_prompt: str
     max_tokens: int = 1024
     temperature: float = 0.7
-    prompts: List[str] = field(default_factory=list)
+    images: List[str] = field(default_factory=list)

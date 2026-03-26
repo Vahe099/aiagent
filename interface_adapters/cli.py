@@ -14,17 +14,17 @@ def cli(ctx: click.Context) -> None:
 
 
 @cli.command(name="single_run")
-@click.argument("prompt")
+@click.argument("image_path", type=click.Path(exists=True))
 @click.pass_context
-def single_run(ctx: click.Context, prompt: str) -> None:
+def single_run(ctx: click.Context, image_path: str) -> None:
     agent_config = ctx.obj["agent_config"]
     llm_gateway = ctx.obj["llm_gateway"]
 
     use_case = SingleRunUseCase(llm_gateway)
-    result = use_case.execute(prompt, agent_config)
+    result = use_case.execute(image_path, agent_config)
 
     if result.success:
-        click.echo(f"[{result.provider} / {result.model}]\n")
+        click.echo(f"[{result.provider} / {result.model}] {result.image_path}\n")
         click.echo(result.response)
     else:
         click.echo(f"Error: {result.error}", err=True)
@@ -32,29 +32,29 @@ def single_run(ctx: click.Context, prompt: str) -> None:
 
 
 @cli.command(name="batch_run")
-@click.option("--prompts-file", default=None, type=click.Path(exists=True), help="JSON file with array of prompts")
+@click.option("--images-file", default=None, type=click.Path(exists=True), help="JSON file with array of image paths")
 @click.option("--output", default=None, type=click.Path(), help="Write JSON results to this file")
 @click.pass_context
-def batch_run(ctx: click.Context, prompts_file: str, output: str) -> None:
+def batch_run(ctx: click.Context, images_file: str, output: str) -> None:
     agent_config = ctx.obj["agent_config"]
     llm_gateway = ctx.obj["llm_gateway"]
 
-    if prompts_file:
-        from interface_adapters.config_loader import FilePromptsLoader
-        prompts = FilePromptsLoader(prompts_file).load_prompts()
+    if images_file:
+        from interface_adapters.config_loader import FileImagesLoader
+        image_paths = FileImagesLoader(images_file).load_images()
     else:
-        prompts = list(agent_config.prompts)
+        image_paths = list(agent_config.images)
 
-    if not prompts:
-        click.echo("No prompts provided. Use --prompts-file or add 'prompts' to agent.json.", err=True)
+    if not image_paths:
+        click.echo("No images provided. Use --images-file or add 'images' to agent.json.", err=True)
         sys.exit(1)
 
     use_case = BatchRunUseCase(llm_gateway)
-    results = use_case.execute(prompts, agent_config)
+    results = use_case.execute(image_paths, agent_config)
 
     serialized = [
         {
-            "prompt": r.prompt,
+            "image_path": r.image_path,
             "response": r.response,
             "provider": r.provider,
             "model": r.model,
